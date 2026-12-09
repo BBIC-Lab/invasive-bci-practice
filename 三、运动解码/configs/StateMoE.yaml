@@ -1,0 +1,22 @@
+data:
+  bins_before: 5
+
+model:
+  name: 'StateMoE'
+  encoder_size: 256
+  encoder_num_layers: 2
+  dropout: 0.1
+  num_experts: 8
+  expert_sizes: [128]
+  k: 2
+  noisy_gating: True
+  w_imp: 0.01
+  w_load: 0.01
+      
+train:
+  lr: 0.001
+  weight_decay: 0
+  bs: 32
+  seed: 42
+  n_epochs: 100
+  patience: 10

@@ -1,0 +1,17 @@
+data:
+  bins_before: 5
+
+model:
+  name: 'RNN'
+  hidden_size: 256
+  num_layers: 1
+  dropout: 0.1
+  bidirectional: False
+
+train:
+  lr: 0.001
+  weight_decay: 0.0001
+  bs: 32
+  seed: 42
+  n_epochs: 100
+  patience: 10

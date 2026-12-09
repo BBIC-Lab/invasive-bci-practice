@@ -1,0 +1,6 @@
+defaults:
+  - model: test_NoMAD_Mihili
+  - _self_
+
+seed: 0
+ignore_warnings: False

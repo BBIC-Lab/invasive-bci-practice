@@ -1,0 +1,56 @@
+_target_: lfads_torch.model.LFADS
+cell_clip: 5.0
+ci_enc_dim: 100
+ci_lag: 1
+co_dim: 4
+co_prior:
+  _target_: lfads_torch.modules.priors.AutoregressiveMultivariateNormal
+  nvar: 0.1
+  shape: ${model.co_dim}
+  tau: 5.0
+con_dim: 100
+dropout_rate: 0.05
+encod_data_dim: 72
+encod_seq_len: 45
+ext_input_dim: 0
+fac_dim: 16
+gen_dim: 96
+ic_dim: 100
+ic_enc_dim: 100
+ic_enc_seq_len: 0
+ic_post_var_min: 0.0001
+ic_prior:
+  _target_: lfads_torch.modules.priors.MultivariateNormal
+  mean: 0
+  shape: ${model.ic_dim}
+  variance: 0.1
+infer_aug_stack:
+  _target_: lfads_torch.modules.augmentations.AugmentationStack
+input_data_dim: 96
+readin:
+  _target_: torch.nn.ModuleList
+  modules:
+  - _target_: lfads_torch.modules.readin_readout.FanInLinear
+    in_features: ${model.input_data_dim}
+    out_features: ${model.encod_data_dim}
+readout:
+  _target_: torch.nn.ModuleList
+  modules:
+  - _target_: lfads_torch.modules.readin_readout.FanInLinear
+    in_features: ${model.fac_dim}
+    out_features: ${model.input_data_dim}
+recon_seq_len: 45
+reconstruction:
+- _target_: lfads_torch.modules.recons.Poisson
+train_aug_stack:
+  _target_: lfads_torch.modules.augmentations.AugmentationStack
+  batch_order:
+  - 0
+  loss_order:
+  - 0
+  transforms:
+  - _target_: lfads_torch.modules.augmentations.CoordinatedDropout
+    cd_pass_rate: 0.0
+    cd_rate: 0.3
+    ic_enc_seq_len: ${model.ic_enc_seq_len}
+variational: true

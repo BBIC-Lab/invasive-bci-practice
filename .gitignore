@@ -1,0 +1,42 @@
+# Python and notebook caches
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Local environments and credentials
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+
+# Datasets and intermediate data
+**/data/*
+*.mat
+*.npy
+*.npz
+*.pkl
+*.pickle
+*.h5
+*.hdf5
+
+# Keep preprocessing parameters and the required project 4 datasets
+!**/data/preprocessing.json
+!/四、跨天稳定解码/data/20140203.npz
+!/四、跨天稳定解码/data/20140304.npz
+
+# Generated results, checkpoints and logs
+results/
+result/
+outputs/
+output/
+checkpoints/
+*.pth
+*.pt
+*.ckpt
+*.log
+
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini

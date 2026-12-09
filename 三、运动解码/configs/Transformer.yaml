@@ -1,0 +1,18 @@
+data:
+  bins_before: 5
+
+model:
+  name: 'Transformer'
+  d_model: 128
+  num_heads: 4
+  d_ff: 512
+  num_layers: 4
+  dropout: 0.1
+
+train:
+  lr: 0.0005
+  weight_decay: 0.0001
+  bs: 64
+  seed: 42
+  n_epochs: 100
+  patience: 10
